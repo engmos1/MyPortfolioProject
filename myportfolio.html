@@ -1,0 +1,1439 @@
+﻿<!doctype html>
+<html lang="ar">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mostafa Nasreldin - Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+    <style>
+      *,
+      *::before,
+      *::after {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      :root {
+        --navy: #0f1c2e;
+        --navy-mid: #162030;
+        --navy-card: #1a2840;
+        --navy-light: #1e2f4a;
+        --teal: #1a9e8f;
+        --teal-light: #22c5b3;
+        --steel: #3a7bd5;
+        --steel-light: #5b9cf6;
+        --text: #e8edf5;
+        --muted: #8ea3be;
+        --border: #243652;
+        --ff: "Poppins", sans-serif;
+        --tr: 0.3s ease;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        background: var(--navy);
+        color: var(--text);
+        font-family: var(--ff);
+        font-size: 16px;
+        line-height: 1.7;
+        overflow-x: hidden;
+      }
+
+      body.lang-ar {
+        direction: rtl;
+      }
+      body.lang-en {
+        direction: ltr;
+      }
+
+      .lang {
+        display: none;
+      }
+      body.lang-ar .lang.ar {
+        display: inline;
+      }
+      body.lang-en .lang.en {
+        display: inline;
+      }
+
+      .lang-switch {
+        display: inline-flex;
+        border: 1px solid var(--border);
+        border-radius: 999px;
+        overflow: hidden;
+        background: var(--navy-card);
+      }
+      .lang-switch button {
+        background: transparent;
+        color: var(--muted);
+        border: none;
+        padding: 0.35rem 0.8rem;
+        font-size: 0.8rem;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      .lang-switch button.active {
+        background: var(--teal);
+        color: #fff;
+      }
+
+      ::-webkit-scrollbar {
+        width: 5px;
+      }
+      ::-webkit-scrollbar-track {
+        background: var(--navy);
+      }
+      ::-webkit-scrollbar-thumb {
+        background: var(--teal);
+        border-radius: 10px;
+      }
+
+      /* ── NAVBAR ── */
+      nav {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 1000;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 1rem 6%;
+        background: var(--navy-mid);
+        border-bottom: 1px solid var(--border);
+        backdrop-filter: blur(10px);
+      }
+
+      .logo {
+        font-size: 1.4rem;
+        font-weight: 700;
+        color: var(--text);
+        text-decoration: none;
+      }
+
+      .nav-links {
+        display: flex;
+        list-style: none;
+        gap: 2.2rem;
+      }
+      .nav-links a {
+        text-decoration: none;
+        color: var(--muted);
+        font-size: 0.9rem;
+        font-weight: 500;
+        transition: color var(--tr);
+      }
+      .nav-links a:hover {
+        color: var(--teal-light);
+      }
+
+      .hamburger {
+        display: none;
+        flex-direction: column;
+        gap: 5px;
+        cursor: pointer;
+        background: none;
+        border: none;
+      }
+      .hamburger span {
+        display: block;
+        width: 24px;
+        height: 2px;
+        background: var(--text);
+        transition: var(--tr);
+      }
+
+      /* ── HERO ── */
+      #home {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        padding: 0 6%;
+        padding-top: 80px;
+      }
+
+      .hero-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 4rem;
+        width: 100%;
+        max-width: 1100px;
+        margin: 0 auto;
+      }
+
+      /* circle image - same style as original */
+      .hero-circle {
+        flex-shrink: 0;
+        width: 320px;
+        height: 320px;
+        border-radius: 50%;
+        background: radial-gradient(
+          circle at 40% 60%,
+          var(--teal) 0%,
+          var(--navy-mid) 70%
+        );
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+      }
+      .hero-circle::after {
+        content: "";
+        position: absolute;
+        inset: -6px;
+        border-radius: 50%;
+        background: radial-gradient(
+          circle,
+          rgba(26, 158, 143, 0.25) 0%,
+          transparent 70%
+        );
+      }
+      .hero-circle img {
+        width: 290px;
+        height: 290px;
+        border-radius: 50%;
+        object-fit: cover;
+        object-position: center top;
+      }
+
+      .hero-text {
+        flex: 1;
+      }
+      .hero-text .greeting {
+        font-size: 1.1rem;
+        font-weight: 500;
+        color: var(--muted);
+        display: block;
+        margin-bottom: 0.3rem;
+      }
+      .hero-text h1 {
+        font-size: clamp(2.4rem, 4.5vw, 3.8rem);
+        font-weight: 800;
+        line-height: 1.1;
+        color: var(--text);
+        margin-bottom: 0.5rem;
+      }
+      .role-line {
+        font-size: 1.15rem;
+        font-weight: 600;
+        color: var(--text);
+        margin-bottom: 1.2rem;
+      }
+      .role-line span {
+        color: var(--teal-light);
+      }
+
+      /* typewriter cursor */
+      .typed-cursor {
+        color: var(--teal-light);
+        animation: blink 0.8s infinite;
+      }
+      @keyframes blink {
+        50% {
+          opacity: 0;
+        }
+      }
+
+      .hero-text p {
+        font-size: 0.92rem;
+        color: var(--muted);
+        max-width: 520px;
+        margin-bottom: 1.8rem;
+      }
+
+      .socials {
+        display: flex;
+        gap: 0.8rem;
+        margin-bottom: 1.8rem;
+      }
+      .socials a {
+        width: 42px;
+        height: 42px;
+        border-radius: 50%;
+        border: 1.5px solid var(--border);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--muted);
+        text-decoration: none;
+        font-size: 0.95rem;
+        transition: var(--tr);
+      }
+      .socials a:hover {
+        border-color: var(--teal);
+        color: var(--teal-light);
+        transform: translateY(-3px);
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.75rem 2rem;
+        background: var(--teal);
+        color: #fff;
+        border: none;
+        border-radius: 50px;
+        font-family: var(--ff);
+        font-size: 0.9rem;
+        font-weight: 600;
+        cursor: pointer;
+        text-decoration: none;
+        transition:
+          background var(--tr),
+          transform var(--tr);
+      }
+      .btn:hover {
+        background: var(--teal-light);
+        transform: translateY(-2px);
+      }
+      .btn.btn-disabled {
+        background: var(--navy-light);
+        color: var(--muted);
+        cursor: not-allowed;
+        pointer-events: none;
+      }
+      .btn-outline {
+        background: transparent;
+        border: 2px solid var(--teal);
+        color: var(--teal-light);
+      }
+      .btn-outline:hover {
+        background: var(--teal);
+        color: #fff;
+      }
+
+      /* ── SERVICES ── */
+      #services {
+        padding: 6rem 6%;
+        background: var(--navy);
+      }
+
+      .sec-title {
+        text-align: center;
+        margin-bottom: 3.5rem;
+        font-size: clamp(1.8rem, 3vw, 2.5rem);
+        font-weight: 800;
+      }
+      .sec-title span {
+        color: var(--teal-light);
+      }
+
+      .services-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1.8rem;
+        max-width: 1100px;
+        margin: 0 auto;
+      }
+
+      .svc-card {
+        background: var(--navy-card);
+        border: 1px solid var(--border);
+        border-radius: 18px;
+        padding: 2.5rem 2rem;
+        text-align: center;
+        transition:
+          transform var(--tr),
+          border-color var(--tr);
+      }
+      .svc-card:hover {
+        transform: translateY(-8px);
+        border-color: var(--teal);
+      }
+
+      .svc-icon {
+        font-size: 2.4rem;
+        color: var(--teal);
+        margin-bottom: 1.2rem;
+      }
+      .svc-card h3 {
+        font-size: 1.25rem;
+        font-weight: 800;
+        margin-bottom: 0.35rem;
+      }
+      .svc-card p {
+        font-size: 0.88rem;
+        color: var(--muted);
+        line-height: 1.8;
+        margin-bottom: 1.8rem;
+      }
+      .exp-role {
+        display: block;
+        font-size: 0.92rem;
+        font-weight: 600;
+        color: var(--teal-light);
+        margin-bottom: 0.6rem;
+      }
+      .exp-meta {
+        font-size: 0.85rem;
+        color: var(--muted);
+        margin-bottom: 1rem;
+      }
+      .exp-list {
+        text-align: left;
+        margin: 0 0 1.8rem;
+        padding-left: 1.1rem;
+        color: var(--muted);
+        line-height: 1.7;
+        font-size: 0.88rem;
+      }
+      .exp-list li {
+        margin-bottom: 0.6rem;
+      }
+
+      /* ── PROJECTS ── */
+      .projects-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 2.2rem;
+        max-width: 1100px;
+        margin: 0 auto;
+      }
+      .project-card {
+        background: linear-gradient(135deg, #12223a 0%, #0f1c2e 100%);
+        color: var(--text);
+        border: 1px solid var(--border);
+        border-radius: 22px;
+        overflow: hidden;
+        display: flex;
+        align-items: stretch;
+        justify-content: space-between;
+        padding: 1.6rem;
+        box-shadow: 0 12px 30px rgba(8, 12, 20, 0.35);
+        transition:
+          transform var(--tr),
+          border-color var(--tr);
+      }
+      .project-card:hover {
+        transform: translateY(-6px);
+        border-color: var(--teal);
+      }
+      .project-card:nth-child(even) {
+        flex-direction: row-reverse;
+      }
+      .project-media {
+        width: 42%;
+        height: 280px;
+        object-fit: contain;
+        background: radial-gradient(circle at 60% 40%, #1c2f4a 0%, #0f1c2e 65%);
+        border-radius: 18px;
+        display: block;
+      }
+      .project-body {
+        width: 58%;
+        padding: 0.6rem 1rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.7rem;
+        text-align: start;
+        direction: inherit;
+      }
+      .project-top {
+        display: flex;
+        align-items: flex-start;
+        gap: 0.9rem;
+        flex-direction: row;
+      }
+      .project-logo {
+        width: 62px;
+        height: 62px;
+        border-radius: 16px;
+        object-fit: cover;
+        background: #0f1c2e;
+        border: 1px solid var(--border);
+        flex-shrink: 0;
+      }
+      .project-meta {
+        flex: 1;
+      }
+      .project-tag {
+        display: inline-flex;
+        align-items: center;
+        padding: 0.2rem 0.6rem;
+        border-radius: 999px;
+        font-size: 0.72rem;
+        font-weight: 600;
+        color: var(--teal-light);
+        border: 1px solid var(--teal);
+        text-decoration: none;
+        margin-bottom: 0.4rem;
+        background: rgba(26, 158, 143, 0.12);
+      }
+      .project-title {
+        font-size: 1.25rem;
+        font-weight: 800;
+        margin: 0;
+      }
+      .project-desc {
+        font-size: 0.92rem;
+        color: var(--muted);
+        line-height: 1.7;
+      }
+      .project-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        color: #fff;
+        text-decoration: none;
+        font-size: 0.9rem;
+        font-weight: 600;
+        margin-top: 0.2rem;
+        background: var(--teal);
+        padding: 0.55rem 1rem;
+        border-radius: 999px;
+        align-self: flex-start;
+      }
+      .project-link:hover {
+        background: var(--teal-light);
+      }
+      .project-link .arrow {
+        width: 20px;
+        height: 20px;
+        border-radius: 50%;
+        background: #fff;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--navy);
+        font-size: 0.85rem;
+      }
+
+      body.lang-ar .project-body {
+        text-align: right;
+        direction: rtl;
+      }
+      body.lang-ar .project-top {
+        flex-direction: row-reverse;
+      }
+      body.lang-en .project-body {
+        text-align: left;
+        direction: ltr;
+      }
+      body.lang-en .project-top {
+        flex-direction: row;
+      }
+
+      /* ── TESTIMONIALS ── */
+      #testimonials {
+        padding: 6rem 6%;
+        background: linear-gradient(135deg, var(--navy-mid) 0%, #0c1620 100%);
+      }
+
+      .test-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1.8rem;
+        max-width: 1100px;
+        margin: 0 auto;
+      }
+
+      .test-card {
+        background: var(--navy-card);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 2rem;
+        text-align: center;
+        transition: border-color var(--tr);
+      }
+      .test-card:hover {
+        border-color: var(--teal);
+      }
+
+      .test-card img {
+        width: 80px;
+        height: 80px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 3px solid var(--teal);
+        margin-bottom: 1rem;
+      }
+      .test-card h3 {
+        font-size: 1.05rem;
+        font-weight: 700;
+        margin-bottom: 0.4rem;
+      }
+      .stars {
+        color: #f5c518;
+        font-size: 1rem;
+        margin-bottom: 0.8rem;
+      }
+      .test-card p {
+        font-size: 0.88rem;
+        color: var(--muted);
+        line-height: 1.7;
+      }
+
+      /* ── CONTACT ── */
+      #contact {
+        padding: 6rem 6%;
+        background: var(--navy);
+      }
+
+      .contact-form-wrap {
+        max-width: 750px;
+        margin: 0 auto;
+      }
+
+      .form-row-2 {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1.2rem;
+        margin-bottom: 1.2rem;
+      }
+      .form-row-1 {
+        margin-bottom: 1.2rem;
+      }
+
+      .form-input {
+        width: 100%;
+        background: var(--navy-card);
+        border: 1.5px solid var(--border);
+        border-radius: 10px;
+        color: var(--text);
+        padding: 0.85rem 1.2rem;
+        font-family: var(--ff);
+        font-size: 0.9rem;
+        outline: none;
+        transition: border-color var(--tr);
+      }
+      .form-input::placeholder {
+        color: var(--muted);
+      }
+      .form-input:focus {
+        border-color: var(--teal);
+      }
+
+      textarea.form-input {
+        min-height: 150px;
+        resize: vertical;
+      }
+
+      .form-submit {
+        text-align: center;
+        margin-top: 1.5rem;
+      }
+
+      /* ── FOOTER ── */
+      footer {
+        background: var(--navy-mid);
+        border-top: 1px solid var(--border);
+        padding: 1.5rem 6%;
+        text-align: center;
+      }
+      footer p {
+        font-size: 0.85rem;
+        color: var(--muted);
+      }
+      footer span {
+        color: var(--teal-light);
+      }
+
+      /* ── ANIMATIONS ── */
+      @keyframes fadeUp {
+        from {
+          opacity: 0;
+          transform: translateY(28px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      .fu {
+        opacity: 0;
+      }
+      .fu.visible {
+        animation: fadeUp 0.65s ease forwards;
+      }
+      .d1 {
+        animation-delay: 0.05s;
+      }
+      .d2 {
+        animation-delay: 0.18s;
+      }
+      .d3 {
+        animation-delay: 0.32s;
+      }
+      .d4 {
+        animation-delay: 0.46s;
+      }
+
+      /* ── RESPONSIVE ── */
+      @media (max-width: 900px) {
+        .hero-inner {
+          flex-direction: column;
+          text-align: center;
+        }
+        .hero-circle {
+          order: -1;
+          width: 240px;
+          height: 240px;
+        }
+        .hero-circle img {
+          width: 215px;
+          height: 215px;
+        }
+        .socials {
+          justify-content: center;
+        }
+        .hero-text p {
+          margin: 0 auto 1.8rem;
+        }
+        .services-grid {
+          grid-template-columns: 1fr;
+        }
+        .test-grid {
+          grid-template-columns: 1fr;
+        }
+        .projects-grid {
+          grid-template-columns: 1fr;
+        }
+        .project-card {
+          flex-direction: column;
+          padding: 1.4rem;
+        }
+        .project-card:nth-child(even) {
+          flex-direction: column;
+        }
+        .project-media {
+          width: 100%;
+          height: 240px;
+        }
+        .project-body {
+          width: 100%;
+          padding: 0.6rem 0;
+        }
+        .form-row-2 {
+          grid-template-columns: 1fr;
+        }
+        .nav-links {
+          display: none;
+        }
+        .hamburger {
+          display: flex;
+        }
+      }
+
+      .nav-links.open {
+        display: flex;
+        flex-direction: column;
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: var(--navy-mid);
+        justify-content: center;
+        align-items: center;
+        gap: 2.5rem;
+        z-index: 999;
+      }
+      .nav-links.open a {
+        font-size: 1.3rem;
+      }
+      .close-nav {
+        display: none;
+        position: absolute;
+        top: 1.5rem;
+        right: 6%;
+        background: none;
+        border: none;
+        color: var(--text);
+        font-size: 1.5rem;
+        cursor: pointer;
+      }
+      .nav-links.open .close-nav {
+        display: block;
+      }
+    </style>
+  </head>
+  <body class="lang-en">
+    <!-- NAVBAR -->
+    <nav>
+      <a href="#home" class="logo">Mostafa Nasreldin</a>
+      <ul class="nav-links" id="navLinks">
+        <button class="close-nav" onclick="closeNav()">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+        <li>
+          <a href="#home" onclick="closeNav()">
+            <span class="lang ar">الرئيسية</span>
+            <span class="lang en">Home</span>
+          </a>
+        </li>
+        <li>
+          <a href="#Experience" onclick="closeNav()">
+            <span class="lang ar">الخبرة</span>
+            <span class="lang en">Experience</span>
+          </a>
+        </li>
+        <li>
+          <a href="#testimonials" onclick="closeNav()">
+            <span class="lang ar">المشاريع</span>
+            <span class="lang en">Projects</span>
+          </a>
+        </li>
+        <li>
+          <a href="#contact" onclick="closeNav()">
+            <span class="lang ar">تواصل</span>
+            <span class="lang en">Contact</span>
+          </a>
+        </li>
+      </ul>
+      <div class="lang-switch" role="tablist">
+        <button type="button" data-lang="ar">AR</button>
+        <button type="button" class="active" data-lang="en">EN</button>
+      </div>
+      <button
+        class="hamburger"
+        onclick="document.getElementById('navLinks').classList.toggle('open')"
+      >
+        <span></span><span></span><span></span>
+      </button>
+    </nav>
+
+    <!-- HERO -->
+    <section id="home">
+      <div class="hero-inner">
+        <div class="hero-circle fu d2">
+          <img src="images/myphoto.png" alt="My Photo" />
+        </div>
+        <div class="hero-text">
+          <span class="greeting fu d1">
+            <span class="lang ar">اهلا، أنا</span>
+            <span class="lang en">Hello, Myself</span>
+          </span>
+          <h1 class="fu d2">
+            <span class="lang ar">مصطفى نصرالدين</span>
+            <span class="lang en">Mostafa Nasreldin</span>
+          </h1>
+          <p class="role-line fu d3">
+            <span class="lang ar">وأنا</span>
+            <span class="lang en">And I'm a</span>
+            <span> </span><span id="typed"></span
+            ><span class="typed-cursor">|</span>
+          </p>
+          <p class="fu d3">
+            <span class="lang ar">
+              مطور فل ستاك بخبرة عملية تزيد عن سنتين في بناء تطبيقات الويب
+              باستخدام ASP.NET Core وAngular وBlazor. خبرة في تصميم نظم خلفية
+              قابلة للتوسع، وتطوير واجهات حديثة متجاوبة، وربط الـ APIs، وتسليم
+              تطبيقات عالية الاداء وفق مبادئ Clean Architecture وSOLID.
+            </span>
+            <span class="lang en">
+              Full Stack Developer with 2+ years of hands-on experience building
+              web applications using ASP.NET Core, Angular, and Blazor.
+              Experienced in designing scalable backend systems, developing
+              modern responsive user interfaces, integrating APIs, and
+              delivering high-performance applications following Clean
+              Architecture and SOLID principles.
+            </span>
+          </p>
+          <div class="socials fu d3">
+            <a
+              href="https://www.linkedin.com/in/mostafa-nasreldina/"
+              aria-label="LinkedIn"
+              ><i class="fa-brands fa-linkedin-in"></i
+            ></a>
+            <a href="https://github.com/engmos1" aria-label="GitHub"
+              ><i class="fa-brands fa-github"></i
+            ></a>
+            <!-- <a href="#" aria-label="Facebook"
+              ><i class="fa-brands fa-facebook-f"></i
+            ></a>
+            <a href="#" aria-label="Instagram"
+              ><i class="fa-brands fa-instagram"></i
+            ></a> -->
+          </div>
+          <a href="#" class="btn fu d4"
+            ><i class="fa-solid fa-download"></i>
+            <span class="lang ar">تحميل السيرة الذاتية</span>
+            <span class="lang en">Download CV</span></a
+          >
+        </div>
+      </div>
+    </section>
+
+    <!-- Experience -->
+    <section id="Experience">
+      <h2 class="sec-title fu">
+        <span class="lang ar">خبرتي</span>
+        <span class="lang en">My</span> <span> </span>
+        <span class="lang en">Experience</span>
+      </h2>
+      <div class="services-grid">
+        <div class="svc-card fu d1">
+          <h3>ALXapp</h3>
+          <span class="exp-role">
+            <span class="lang ar">مطور فل ستاك</span>
+            <span class="lang en">Full Stack Developer</span>
+          </span>
+          <div class="exp-meta">
+            <span class="lang ar">عن بعد | يناير 2026 - حتى الآن</span>
+            <span class="lang en">Remote | January 2026 - Present</span>
+          </div>
+          <ul class="exp-list">
+            <li>
+              <span class="lang ar">
+                ساهمت في تطوير منصات SaaS وانظمة ERP/CRM وتطبيقات موبايل
+                باستخدام .NET Core وBlazor.
+              </span>
+              <span class="lang en">
+                Contributed to SaaS platforms, ERP/CRM systems, and mobile apps
+                using .NET Core and Blazor.
+              </span>
+            </li>
+            <li>
+              <span class="lang ar">
+                بنيت وربطت حلول دفع امنة (Apple Pay, Mada, Visa, MasterCard).
+              </span>
+              <span class="lang en">
+                Built and integrated secure payments (Apple Pay, Mada, Visa,
+                MasterCard).
+              </span>
+            </li>
+            <li>
+              <span class="lang ar">قدمت Web APIs قابلة للتوسع ضمن Agile.</span>
+              <span class="lang en"
+                >Delivered scalable Web APIs with Agile workflows.</span
+              >
+            </li>
+          </ul>
+          <a
+            class="btn"
+            href="https://alexforprog.com/"
+            target="_blank"
+            rel="noopener noreferrer"
+            ><span class="lang ar">موقع الشركة</span>
+            <span class="lang en">Company Website</span></a
+          >
+        </div>
+        <div class="svc-card fu d2">
+          <h3>Mostaql</h3>
+          <span class="exp-role">
+            <span class="lang ar">مطور فل ستاك</span>
+            <span class="lang en">Full Stack Developer</span>
+          </span>
+          <div class="exp-meta">
+            <span class="lang ar">عن بعد | يوليو 2023 - حتى الآن</span>
+            <span class="lang en">Remote | July 2023 - Present</span>
+          </div>
+          <ul class="exp-list">
+            <li>
+              <span class="lang ar">
+                اعادة بناء معمارية خلفية لمتجر الكتروني، وتحسين الاستعلامات،
+                وتوسيع وحدات جاهزة للانتاج.
+              </span>
+              <span class="lang en">
+                Rebuilt an e-commerce backend architecture, optimized queries,
+                and expanded production-ready modules.
+              </span>
+            </li>
+            <li>
+              <span class="lang ar">
+                صيانة عميقة وتحسين اداء لمنصة كورسات اونلاين.
+              </span>
+              <span class="lang en">
+                Performed deep maintenance and performance tuning for an online
+                courses platform.
+              </span>
+            </li>
+            <li>
+              <span class="lang ar">
+                خفض زمن التحميل من 17 ثانية الى اقل من 4 ثواني عبر تحسينات الباك
+                اند والـ API.
+              </span>
+              <span class="lang en">
+                Reduced load time from 17 seconds to under 4 seconds through
+                backend refactoring and API optimization.
+              </span>
+            </li>
+          </ul>
+          <a
+            class="btn"
+            href="https://mostaql.com/u/engking_21"
+            target="_blank"
+            rel="noopener noreferrer"
+            ><span class="lang ar">موقع الشركة</span>
+            <span class="lang en">Company Website</span></a
+          >
+        </div>
+        <div class="svc-card fu d3">
+          <h3>upwork</h3>
+          <span class="exp-role">
+            <span class="lang ar">مطور فل ستاك</span>
+            <span class="lang en">Full Stack Developer</span>
+          </span>
+          <div class="exp-meta">
+            <span class="lang ar">عن بعد | اكتوبر 2025 - حتى الآن</span>
+            <span class="lang en">Remote | October 2025 - Present</span>
+          </div>
+          <ul class="exp-list">
+            <li>
+              <span class="lang ar">
+                تطوير تحسينات لمنصة سوق سعودي مشابهة لامازون.
+              </span>
+              <span class="lang en">
+                Implemented enhancements for a Saudi marketplace similar to
+                Amazon.
+              </span>
+            </li>
+            <li>
+              <span class="lang ar">
+                تحسين تدفقات المنتجات واضافة مزايا جديدة واستقرار المنصة تحت
+                الضغط.
+              </span>
+              <span class="lang en">
+                Improved product workflows, added new features, and stabilized
+                the platform for high traffic.
+              </span>
+            </li>
+            <li>
+              <span class="lang ar">
+                تسليم مشاريع بكود منظم وسهل الصيانة والتزام بالمواعيد.
+              </span>
+              <span class="lang en">
+                Delivered projects with clean, maintainable code and consistent
+                on-time delivery.
+              </span>
+            </li>
+          </ul>
+          <a
+            class="btn"
+            href="https://www.upwork.com/freelancers/~01dba9bf5f5686a9d1?mp_source=share"
+            target="_blank"
+            rel="noopener noreferrer"
+            ><span class="lang ar">موقع الشركة</span>
+            <span class="lang en">Company Website</span></a
+          >
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects -->
+    <section id="testimonials">
+      <h2 class="sec-title fu">
+        <span class="lang ar">مشاريعي</span>
+        <span class="lang en">My</span> <span> </span>
+        <span class="lang en">Projects</span>
+      </h2>
+      <div class="projects-grid">
+        <article class="project-card fu d1">
+          <img
+            class="project-media"
+            src="https://alexforprog.com/wp-content/uploads/2026/05/%D8%A7%D9%84%D8%B5%D9%88%D8%B1%D8%A9-%D8%A7%D9%84%D9%85%D9%85%D9%8A%D8%B2%D8%A9-%D9%84%D8%AA%D8%B7%D8%A8%D9%8A%D9%82-%D8%AF%D8%B1%D8%B3-683x1024.webp"
+            alt="صورة المشروع: تطبيق درس"
+          />
+          <div class="project-body">
+            <div class="project-top">
+              <img
+                class="project-logo"
+                src="https://alexforprog.com/wp-content/uploads/2026/05/Dars-logo.webp"
+                alt="صورة شركة المشروع: تطبيق درس"
+              />
+              <div class="project-meta">
+                <span class="project-tag"
+                  ><span class="lang ar">تطبيقات موبايل</span>
+                  <span class="lang en">Mobile Apps</span></span
+                >
+                <h3 class="project-title">
+                  <span class="lang ar">تطبيق درس</span>
+                  <span class="lang en">Dars App</span>
+                </h3>
+              </div>
+            </div>
+            <p class="project-desc">
+              <span class="lang ar">
+                درس تجربة تعليمية بسيطة ومرنة تجمع بين الطالب والمعلم في أي مكان
+                لضمان فهم أفضل وتواصل مباشر وسريع فعّال جدا.
+              </span>
+              <span class="lang en">
+                Dars is a simple, flexible learning experience that connects
+                students and teachers anywhere for better understanding and
+                fast, effective communication.
+              </span>
+            </p>
+            <a
+              class="project-link"
+              href="project-dars-app.html"
+              target="_blank"
+              rel="noopener noreferrer"
+              ><span class="lang ar">المزيد من التفاصيل</span>
+              <span class="lang en">More Details</span>
+              <span class="arrow">→</span></a
+            >
+          </div>
+        </article>
+
+        <article class="project-card fu d2">
+          <img
+            class="project-media"
+            src="https://alexforprog.com/wp-content/uploads/2026/05/%D8%A7%D9%84%D8%B5%D9%88%D8%B1%D8%A9-%D8%A7%D9%84%D9%85%D9%85%D9%8A%D8%B2%D8%A9-%D9%84%D8%AA%D8%B7%D8%A8%D9%8A%D9%82-%D9%83%D9%84%D8%A7%D8%B3%D8%A7%D8%AA-683x1024.webp"
+            alt="صورة المشروع: كلاسات"
+          />
+          <div class="project-body">
+            <div class="project-top">
+              <img
+                class="project-logo"
+                src="https://alexforprog.com/wp-content/uploads/2026/05/classat-logo-1.webp"
+                alt="صورة شركة المشروع: كلاسات"
+              />
+              <div class="project-meta">
+                <span class="project-tag"
+                  ><span class="lang ar">تصميم مواقع الانترنت</span>
+                  <span class="lang en">Website Design</span></span
+                >
+                <h3 class="project-title">
+                  <span class="lang ar">كلاسات</span>
+                  <span class="lang en">Classat</span>
+                </h3>
+              </div>
+            </div>
+            <p class="project-desc">
+              <span class="lang ar">
+                تطبيق تعليمي حديث يقدم جلسات تفاعلية مباشرة ودورات عبر الانترنت،
+                مع تجربة مستخدم سلسة واداء سريع وواجهة ذكية تزيد من التفاعل
+                وتعزز تجربة التعلم.
+              </span>
+              <span class="lang en">
+                A modern learning platform with live interactive sessions and
+                online courses, offering a smooth UX, fast performance, and a
+                smart interface that boosts engagement.
+              </span>
+            </p>
+            <a
+              class="project-link"
+              href="project-classat.html"
+              target="_blank"
+              rel="noopener noreferrer"
+              ><span class="lang ar">المزيد من التفاصيل</span>
+              <span class="lang en">More Details</span>
+              <span class="arrow">→</span></a
+            >
+          </div>
+        </article>
+
+        <article class="project-card fu d3">
+          <img
+            class="project-media"
+            src="https://alexforprog.com/wp-content/uploads/2025/12/Thimar-Senwan-494x1024.webp"
+            alt="صورة المشروع: تطبيق ثمار صنوان"
+          />
+          <div class="project-body">
+            <div class="project-top">
+              <img
+                class="project-logo"
+                src="https://alexforprog.com/wp-content/uploads/2025/10/%D9%84%D9%88%D8%AC%D9%88-%D8%AB%D9%85%D8%A7%D8%B1-%D8%B5%D9%86%D9%88%D8%A7%D9%86-%D8%A7%D9%84%D8%B1%D8%A6%D9%8A%D8%B3%D9%8A%D8%A9--300x183.png"
+                alt="صورة شركة المشروع: تطبيق ثمار صنوان"
+              />
+              <div class="project-meta">
+                <span class="project-tag"
+                  ><span class="lang ar">تطبيقات موبايل</span>
+                  <span class="lang en">Mobile Apps</span></span
+                >
+                <h3 class="project-title">
+                  <span class="lang ar">تطبيق ثمار صنوان</span>
+                  <span class="lang en">Thimar Sanwan</span>
+                </h3>
+              </div>
+            </div>
+            <p class="project-desc">
+              <span class="lang ar">
+                ثمار صنوان تربطك بالمزارع لتصلك منتجات طازجة يوميا، لتجربة تسوق
+                صحية وسريعة عبر التطبيق.
+              </span>
+              <span class="lang en">
+                Thimar Sanwan connects you to local farms for fresh daily
+                produce and a healthy, fast shopping experience.
+              </span>
+            </p>
+            <a
+              class="project-link"
+              href="project-thimar-sanwan.html"
+              target="_blank"
+              rel="noopener noreferrer"
+              ><span class="lang ar">المزيد من التفاصيل</span>
+              <span class="lang en">More Details</span>
+              <span class="arrow">→</span></a
+            >
+          </div>
+        </article>
+
+        <article class="project-card fu d1">
+          <img
+            class="project-media"
+            src="https://alexforprog.com/wp-content/uploads/2025/12/moola-app-1-494x1024.webp"
+            alt="صورة المشروع: تطبيق مولا باي"
+          />
+          <div class="project-body">
+            <div class="project-top">
+              <img
+                class="project-logo"
+                src="https://alexforprog.com/wp-content/uploads/2025/10/%D8%B4%D8%B1%D9%83%D8%A9-%D9%85%D9%88%D9%84%D8%A7-%D8%A8%D8%A7%D9%8A--300x295.webp"
+                alt="صورة شركة المشروع: تطبيق مولا باي"
+              />
+              <div class="project-meta">
+                <span class="project-tag"
+                  ><span class="lang ar">تطبيقات موبايل</span>
+                  <span class="lang en">Mobile Apps</span></span
+                >
+                <h3 class="project-title">
+                  <span class="lang ar">تطبيق مولا باي</span>
+                  <span class="lang en">Moola Pay</span>
+                </h3>
+              </div>
+            </div>
+            <p class="project-desc">
+              <span class="lang ar">
+                مولا باي تطبيق من شركة T2 العالمية لتسهيل ادارة النفقات وتوفير
+                الوقت والجهد والمال.
+              </span>
+              <span class="lang en">
+                Moola Pay helps companies simplify expense management and save
+                time, effort, and cost.
+              </span>
+            </p>
+            <a
+              class="project-link"
+              href="project-moola-pay.html"
+              target="_blank"
+              rel="noopener noreferrer"
+              ><span class="lang ar">المزيد من التفاصيل</span>
+              <span class="lang en">More Details</span>
+              <span class="arrow">→</span></a
+            >
+          </div>
+        </article>
+
+        <article class="project-card fu d2">
+          <img
+            class="project-media"
+            src="https://alexforprog.com/wp-content/uploads/2025/12/%D8%AA%D8%B7%D8%A8%D9%8A%D9%82-%D8%A7%D9%84%D8%B1%D8%B9%D8%A7%D9%8A%D8%A9-%D8%A7%D9%84%D8%B5%D8%AD%D9%8A%D8%A9-520x1024.webp"
+            alt="صورة المشروع: تطبيق الرعاية الصحية"
+          />
+          <div class="project-body">
+            <div class="project-top">
+              <img
+                class="project-logo"
+                src="https://alexforprog.com/wp-content/uploads/2025/10/%D8%A7%D9%84%D8%B4%D8%B1%D9%83%D8%A9-4.webp"
+                alt="صورة شركة المشروع: تطبيق الرعاية الصحية"
+              />
+              <div class="project-meta">
+                <span class="project-tag"
+                  ><span class="lang ar">تطبيقات موبايل</span>
+                  <span class="lang en">Mobile Apps</span></span
+                >
+                <h3 class="project-title">
+                  <span class="lang ar">تطبيق الرعاية الصحية</span>
+                  <span class="lang en">Healthcare Card</span>
+                </h3>
+              </div>
+            </div>
+            <p class="project-desc">
+              <span class="lang ar">
+                بطاقة الرعاية الصحية توفر خصومات واسعة على خدمات طبية وصحية.
+              </span>
+              <span class="lang en">
+                A healthcare card providing broad discounts across medical and
+                wellness services.
+              </span>
+            </p>
+            <a
+              class="project-link"
+              href="project-healthcare-card.html"
+              target="_blank"
+              rel="noopener noreferrer"
+              ><span class="lang ar">المزيد من التفاصيل</span>
+              <span class="lang en">More Details</span>
+              <span class="arrow">→</span></a
+            >
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+      <h2 class="sec-title fu">
+        <span class="lang ar">تواصل</span>
+        <span class="lang en">Contact</span>
+        <span class="lang en">Me</span>
+      </h2>
+      <div class="contact-form-wrap">
+        <form onsubmit="handleSubmit(event)">
+          <div class="form-row-2">
+            <input
+              type="text"
+              class="form-input"
+              placeholder="Full Name"
+              data-placeholder-ar="الاسم الكامل"
+              data-placeholder-en="Full Name"
+            />
+            <input
+              type="email"
+              class="form-input"
+              placeholder="Email Address"
+              data-placeholder-ar="البريد الالكتروني"
+              data-placeholder-en="Email Address"
+            />
+          </div>
+          <div class="form-row-2">
+            <input
+              type="tel"
+              class="form-input"
+              placeholder="Phone Number"
+              data-placeholder-ar="رقم الهاتف"
+              data-placeholder-en="Phone Number"
+            />
+            <input
+              type="text"
+              class="form-input"
+              placeholder="Email Subject"
+              data-placeholder-ar="عنوان الرسالة"
+              data-placeholder-en="Email Subject"
+            />
+          </div>
+          <div class="form-row-1">
+            <textarea
+              class="form-input"
+              placeholder="Your Message"
+              data-placeholder-ar="اكتب رسالتك"
+              data-placeholder-en="Your Message"
+            ></textarea>
+          </div>
+          <div class="form-submit">
+            <button type="submit" class="btn" id="submitBtn">
+              <span class="lang ar">ارسال الرسالة</span>
+              <span class="lang en">Send Message</span>
+            </button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+      <p>
+        <span class="lang ar">جميع الحقوق محفوظة</span>
+        <span class="lang en">All Rights Reserved</span>
+        © <span>Mostafa Nasreldin</span>
+      </p>
+    </footer>
+
+    <script>
+      // mobile nav
+      function closeNav() {
+        document.getElementById("navLinks").classList.remove("open");
+      }
+
+      // typewriter
+      let words = [];
+      const wordsEn = [
+        "Full Stack Developer",
+        "ASP.NET Core Developer",
+        "Angular & Blazor Developer",
+      ];
+      const wordsAr = [
+        "مطور Full Stack",
+        "مطور ASP.NET Core",
+        "مطور Angular وBlazor",
+      ];
+      let wi = 0,
+        ci = 0,
+        deleting = false;
+      const el = document.getElementById("typed");
+      let typeTimer;
+      function type() {
+        if (!words.length) return;
+        const word = words[wi];
+        if (!deleting) {
+          el.textContent = word.slice(0, ++ci);
+          if (ci === word.length) {
+            deleting = true;
+            typeTimer = setTimeout(type, 1800);
+            return;
+          }
+        } else {
+          el.textContent = word.slice(0, --ci);
+          if (ci === 0) {
+            deleting = false;
+            wi = (wi + 1) % words.length;
+          }
+        }
+        typeTimer = setTimeout(type, deleting ? 60 : 100);
+      }
+
+      function setPlaceholders(lang) {
+        document.querySelectorAll("[data-placeholder-ar]").forEach((el) => {
+          const value = el.getAttribute(
+            lang === "ar" ? "data-placeholder-ar" : "data-placeholder-en",
+          );
+          if (value) el.setAttribute("placeholder", value);
+        });
+      }
+
+      function setLanguage(lang) {
+        document.body.classList.toggle("lang-ar", lang === "ar");
+        document.body.classList.toggle("lang-en", lang === "en");
+        document.documentElement.setAttribute("lang", lang);
+        document.querySelectorAll(".lang-switch button").forEach((b) => {
+          b.classList.toggle("active", b.dataset.lang === lang);
+        });
+        words = lang === "ar" ? wordsAr : wordsEn;
+        wi = 0;
+        ci = 0;
+        deleting = false;
+        el.textContent = "";
+        if (typeTimer) clearTimeout(typeTimer);
+        type();
+        setPlaceholders(lang);
+      }
+
+      document.querySelectorAll(".lang-switch button").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          setLanguage(btn.dataset.lang);
+        });
+      });
+
+      setLanguage("en");
+
+      // scroll animations
+      const obs = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((e) => {
+            if (e.isIntersecting) e.target.classList.add("visible");
+          });
+        },
+        { threshold: 0.12 },
+      );
+      document.querySelectorAll(".fu").forEach((el) => obs.observe(el));
+
+      // form submit
+      function handleSubmit(e) {
+        e.preventDefault();
+        const btn = document.getElementById("submitBtn");
+        btn.textContent = "Message Sent ✓";
+        btn.style.background = "#1a7a5e";
+        setTimeout(() => {
+          btn.textContent = "Send Message";
+          btn.style.background = "";
+          e.target.reset();
+        }, 3000);
+      }
+    </script>
+  </body>
+</html>

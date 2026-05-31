@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="ar">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Healthcare Card App - Project Details</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      *,
+      *::before,
+      *::after {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      :root {
+        --navy: #0f1c2e;
+        --navy-mid: #162030;
+        --navy-card: #1a2840;
+        --navy-light: #1e2f4a;
+        --teal: #1a9e8f;
+        --teal-light: #22c5b3;
+        --text: #e8edf5;
+        --muted: #8ea3be;
+        --border: #243652;
+        --ff: "Poppins", sans-serif;
+        --tr: 0.3s ease;
+      }
+
+      body {
+        background: var(--navy);
+        color: var(--text);
+        font-family: var(--ff);
+        line-height: 1.7;
+        padding: 3.5rem 6% 4rem;
+      }
+
+      .page-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 2rem;
+        gap: 1rem;
+      }
+
+      .back-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        color: var(--muted);
+        text-decoration: none;
+        font-size: 0.9rem;
+      }
+
+      .lang-toggle {
+        display: inline-flex;
+        background: var(--navy-card);
+        border: 1px solid var(--border);
+        border-radius: 999px;
+        overflow: hidden;
+      }
+      .lang-toggle button {
+        background: transparent;
+        border: none;
+        color: var(--muted);
+        padding: 0.4rem 0.9rem;
+        font-size: 0.8rem;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      .lang-toggle button.active {
+        color: #fff;
+        background: var(--teal);
+      }
+
+      .project-hero {
+        background: linear-gradient(135deg, #12223a 0%, #0f1c2e 100%);
+        border: 1px solid var(--border);
+        border-radius: 24px;
+        padding: 2.4rem;
+        display: grid;
+        grid-template-columns: 1.2fr 1fr;
+        gap: 2.4rem;
+        align-items: center;
+      }
+
+      .badge {
+        display: inline-flex;
+        align-items: center;
+        padding: 0.2rem 0.7rem;
+        border-radius: 999px;
+        font-size: 0.75rem;
+        font-weight: 600;
+        color: var(--teal-light);
+        border: 1px solid var(--teal);
+        background: rgba(26, 158, 143, 0.12);
+        margin-bottom: 0.6rem;
+      }
+
+      .project-title {
+        font-size: clamp(1.6rem, 2.7vw, 2.4rem);
+        font-weight: 800;
+        margin-bottom: 0.8rem;
+      }
+
+      .project-desc {
+        color: var(--muted);
+        font-size: 0.95rem;
+        margin-bottom: 1.4rem;
+      }
+
+      .cta {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.6rem;
+        padding: 0.7rem 1.4rem;
+        background: var(--teal);
+        color: #fff;
+        text-decoration: none;
+        border-radius: 999px;
+        font-weight: 600;
+        font-size: 0.9rem;
+        transition: background var(--tr);
+      }
+      .cta:hover {
+        background: var(--teal-light);
+      }
+
+      .project-image {
+        width: 100%;
+        border-radius: 18px;
+        background: radial-gradient(circle at 60% 40%, #1c2f4a 0%, #0f1c2e 65%);
+        padding: 1.4rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .project-image img {
+        width: 100%;
+        height: 360px;
+        object-fit: contain;
+      }
+
+      .lang-block {
+        display: none;
+      }
+      .lang-block.active {
+        display: block;
+      }
+
+      .lang-block[lang="ar"] {
+        direction: rtl;
+        text-align: right;
+      }
+
+      .lang-block[lang="en"] {
+        direction: ltr;
+        text-align: left;
+      }
+
+      @media (max-width: 900px) {
+        body {
+          padding: 2.5rem 6% 3rem;
+        }
+        .project-hero {
+          grid-template-columns: 1fr;
+          padding: 1.8rem;
+        }
+        .project-image img {
+          height: 260px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page-top">
+      <a class="back-link" href="myportfolio.html#testimonials"
+        >← العودة إلى المشاريع</a
+      >
+      <div class="lang-toggle" role="tablist">
+        <button type="button" class="active" data-lang="ar">AR</button>
+        <button type="button" data-lang="en">EN</button>
+      </div>
+    </div>
+
+    <section class="project-hero">
+      <div>
+        <div class="lang-block active" lang="ar">
+          <span class="badge">تطبيقات موبايل</span>
+          <h1 class="project-title">تطبيق الرعاية الصحية</h1>
+          <p class="project-desc">
+            بطاقة الرعاية الصحية هي بطاقة توفر لحامليها مجموعة واسعة من الخصومات
+            في مجالات الرعاية الصحية المختلفة تشمل هذه الخصومات العلاجات الطبية
+            والجراحية والتجميلية وحتى الخدمات الرياضية وتصل قيمتها إلى 80% وتقبل
+            البطاقة في أكثر من 1800 مستشفى ومركز صحي بالإضافة إلى الصيدليات
+            والأندية الرياضية مما يوفر تغطية واسعة لحامليها داخل وخارج المملكة.
+            تعد هذه البطاقة حلا مثاليا للأفراد الذين يبحثون عن توفير في تكاليف
+            الرعاية الصحية دون التضحية بجودة الخدمات المقدمة ويعد هذا التنوع في
+            الخدمات المدعومة بالبطاقة يجعلها خيارا مثاليا للأفراد الذين يرغبون
+            في الاستفادة من خصومات هائلة على الرعاية الصحية دون المساومة على
+            جودة الخدمات المتاحة. من ناحية أخرى تتميز هذه البطاقة بسهولة
+            الاستخدام والتطبيق حيث يمكن للمريض الاستفادة من الخصومات بسرعة
+            وبساطة عند زيارة أي من المرافق الصحية المشاركة في البرنامج بالإضافة
+            إلى ذلك تساعد البطاقة في إدارة ومتابعة نفقات الرعاية الصحية بشكل
+            منظم وفعال مما يمكن المرضى والمستفيدين من التخطيط المالي والحفاظ على
+            السيطرة على تكاليفهم الطبية كما تتمتع هذه البطاقة بسمعة طيبة
+            وموثوقية عالية بين مقدمي الرعاية الصحية في المملكة مما يضمن حصول
+            حامليها على أفضل الخدمات والرعاية الطبية.
+          </p>
+          <a
+            class="cta"
+            href="https://alexforprog.com/contact-us"
+            target="_blank"
+            rel="noopener noreferrer"
+            >اطلب خدمة مشابهة</a
+          >
+        </div>
+        <div class="lang-block" lang="en">
+          <span class="badge">Mobile Apps</span>
+          <h1 class="project-title">Healthcare Card App</h1>
+          <p class="project-desc">
+            The Healthcare Card provides holders with a wide range of discounts
+            across healthcare services, including medical, surgical, cosmetic,
+            and even sports services, with savings that can reach up to 80%. The
+            card is accepted by more than 1,800 hospitals and health centers, as
+            well as pharmacies and sports clubs, giving broad coverage inside
+            and outside the Kingdom. It is an ideal solution for individuals who
+            want to reduce healthcare costs without sacrificing service quality.
+            This diversity of supported services makes the card a strong option
+            for anyone seeking major savings without compromise. The card is
+            also easy to use, allowing patients to access discounts quickly at
+            participating facilities. In addition, it helps users manage and
+            track healthcare spending in an organized, efficient way so they can
+            plan financially and keep medical costs under control. The program
+            is well-regarded and trusted among healthcare providers in the
+            Kingdom, ensuring cardholders receive high-quality care.
+          </p>
+          <a
+            class="cta"
+            href="https://alexforprog.com/contact-us"
+            target="_blank"
+            rel="noopener noreferrer"
+            >Request a Similar Service</a
+          >
+        </div>
+      </div>
+      <div class="project-image">
+        <img
+          src="https://alexforprog.com/wp-content/uploads/2025/10/%D8%A7%D9%84%D8%B1%D8%A6%D9%8A%D8%B3%D9%8A%D8%A9-%D9%84%D9%84%D8%B1%D8%B9%D8%A7%D9%8A%D8%A9-%D8%A7%D9%84%D8%B5%D8%AD%D9%8A%D8%A9.webp"
+          alt="Healthcare Card Main Screenshot"
+        />
+      </div>
+    </section>
+
+    <script>
+      const toggleButtons = document.querySelectorAll(".lang-toggle button");
+      const langBlocks = document.querySelectorAll(".lang-block");
+
+      toggleButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          toggleButtons.forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          const lang = btn.dataset.lang;
+          langBlocks.forEach((block) => {
+            block.classList.toggle(
+              "active",
+              block.getAttribute("lang") === lang,
+            );
+          });
+        });
+      });
+    </script>
+  </body>
+</html>
